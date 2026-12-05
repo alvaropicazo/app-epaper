@@ -1295,15 +1295,6 @@ def draw_bryan_birthday_scene(d, kind):
         width=2
     )
 
-    # Water below the fish
-    d.arc(
-        [565, 164, 621, 184],
-        start=5,
-        end=175,
-        fill=BLACK,
-        width=2
-    )
-
     # ------------------------------------------------
     # 3. The familiar dachshund in the foreground
     # ------------------------------------------------
