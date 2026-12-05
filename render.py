@@ -51,8 +51,8 @@ YELLOW = (240, 200, 0)
 PALETTE = [BLACK, WHITE, RED, YELLOW]
 
 # Where the weather comes from (change these to move the display to another city)
-CITY = "Chicago"
-LAT, LON = 41.8781, -87.6298
+CITY = "Naperville"
+LAT, LON = 41.7508, -88.1535
 
 # The day you two started. Monthlyversaries fall on this day of every month;
 # the anniversary is on this month + day every year.
@@ -717,7 +717,7 @@ class ScaledDraw:
         return draw
 
 
-def draw_dachshund(d, ox, oy, kind, celebrate=False, theme=None, scale=1.0, sleeping=False):
+def draw_dachshund(d, ox, oy, kind, celebrate=False, theme=None, scale=1.0, sleeping=False, show_umbrella=True):
     """A long, low dachshund facing left, with weather props and an optional sleeping expression."""
     if sleeping:
         celebrate = False
@@ -831,7 +831,7 @@ def draw_dachshund(d, ox, oy, kind, celebrate=False, theme=None, scale=1.0, slee
         d.line([(px, oy + 132), (px, oy + 20)], fill=BLACK, width=5)
         d.ellipse([px - 5, oy + 14, px + 5, oy + 24], fill=BLACK)
         draw_flag(d, px + 3, oy + 26, 76, 49)
-    if kind == "rain" and not theme:  # umbrella tucked into the dog's back
+    if kind == "rain" and not theme and show_umbrella:  # umbrella tucked into the dog's back
         cx = ox + 135
         d.pieslice([cx - 95, oy + 6, cx + 95, oy + 74], 180, 360, fill=RED, outline=BLACK, width=4)
         d.line([cx, oy + 40, cx, oy + 130], fill=BLACK, width=5)
@@ -1127,14 +1127,305 @@ def draw_sleeping_dachshund(d, ground, kind):
     )
 
 
+def draw_bryan_birthday_scene(d, kind):
+    """Bryan's birthday: Toyota Tundra, fishing, and the usual dachshund."""
+
+    ground = GROUND
+
+    # ------------------------------------------------
+    # 1. Toyota Tundra in the background
+    # ------------------------------------------------
+
+    # Truck shadow
+    d.ellipse(
+        [318, ground - 10, 492, ground + 3],
+        fill=BLACK
+    )
+
+    # Rear bed
+    d.polygon(
+        [
+            (416, 207),
+            (476, 207),
+            (483, 249),
+            (414, 249),
+        ],
+        fill=WHITE,
+        outline=BLACK
+    )
+
+    # Main body and hood
+    d.polygon(
+        [
+            (322, 220),
+            (344, 211),
+            (365, 211),
+            (379, 220),
+            (455, 220),
+            (478, 235),
+            (480, 264),
+            (322, 264),
+        ],
+        fill=YELLOW,
+        outline=BLACK
+    )
+
+    # Cab roof
+    d.polygon(
+        [
+            (350, 215),
+            (363, 174),
+            (418, 174),
+            (440, 215),
+        ],
+        fill=WHITE,
+        outline=BLACK
+    )
+
+    # Windshield
+    d.polygon(
+        [
+            (367, 181),
+            (389, 181),
+            (389, 211),
+            (355, 211),
+        ],
+        fill=WHITE,
+        outline=BLACK
+    )
+
+    # Side window
+    d.polygon(
+        [
+            (395, 181),
+            (415, 181),
+            (432, 211),
+            (395, 211),
+        ],
+        fill=WHITE,
+        outline=BLACK
+    )
+
+    # Window frames
+    d.line([(391, 178), (391, 214)], fill=BLACK, width=3)
+    d.line([(354, 214), (440, 214)], fill=BLACK, width=3)
+
+    # Door
+    d.line([(397, 218), (397, 255)], fill=BLACK, width=2)
+    d.line([(402, 230), (414, 230)], fill=BLACK, width=3)
+
+    # Truck grille
+    d.rectangle(
+        [322, 230, 346, 252],
+        fill=WHITE,
+        outline=BLACK,
+        width=3
+    )
+    for y in (235, 241, 247):
+        d.line([(326, y), (342, y)], fill=BLACK, width=2)
+
+    # Headlights
+    d.rectangle([347, 230, 357, 243], fill=WHITE, outline=BLACK, width=2)
+    d.rectangle([465, 232, 478, 244], fill=WHITE, outline=BLACK, width=2)
+
+    # Bumpers
+    d.line([(317, 259), (354, 259)], fill=BLACK, width=5)
+    d.line([(454, 263), (483, 263)], fill=BLACK, width=5)
+
+    # Wheels
+    for cx in (356, 449):
+        d.ellipse(
+            [cx - 19, 246, cx + 19, 284],
+            fill=BLACK,
+            outline=BLACK
+        )
+        d.ellipse(
+            [cx - 10, 255, cx + 10, 275],
+            fill=WHITE,
+            outline=BLACK,
+            width=3
+        )
+        d.ellipse(
+            [cx - 3, 262, cx + 3, 268],
+            fill=BLACK
+        )
+
+    # ------------------------------------------------
+    # 2. Fishing rod and line
+    # ------------------------------------------------
+
+    # Rod
+    d.line(
+        [(518, 218), (542, 177), (568, 133), (587, 101)],
+        fill=BLACK,
+        width=4
+    )
+
+    # Fishing line leading directly to the fish
+    d.line(
+        [(587, 101), (600, 145)],
+        fill=BLACK,
+        width=2
+    )
+
+    # Fish caught on the line
+    d.ellipse(
+        [590, 143, 620, 160],
+        fill=WHITE,
+        outline=BLACK,
+        width=2
+    )
+
+    # Fish tail
+    d.polygon(
+        [(590, 151), (580, 143), (580, 160)],
+        fill=WHITE,
+        outline=BLACK
+    )
+
+    # Fish eye
+    d.ellipse([612, 147, 615, 150], fill=BLACK)
+
+    # Small hook
+    d.arc(
+        [596, 139, 604, 150],
+        start=0,
+        end=180,
+        fill=BLACK,
+        width=2
+    )
+
+    # Water below the fish
+    d.arc(
+        [565, 164, 621, 184],
+        start=5,
+        end=175,
+        fill=BLACK,
+        width=2
+    )
+
+    # ------------------------------------------------
+    # 3. The familiar dachshund in the foreground
+    # ------------------------------------------------
+
+    draw_dachshund(
+        d,
+        420,
+        ground - 206,
+        kind,
+        celebrate=True,
+        theme=None,
+        scale=0.72,
+        show_umbrella=False
+    )
+
+
 def draw_scene(img, d, weather, celebrate, theme, night=False):
-    """Draw the weather scene and dachshund; night scenes use a moon and sleeping dog."""
+    """Draw weather and the normal or special birthday scene."""
+
     bx0, by0, bx1, by1 = SCENE
     kind = weather["kind"]
 
+    # Rain and snow remain visible on Bryan's birthday.
     if kind == "rain":
         for x in (bx0 + 32, bx0 + 60, bx1 - 36, bx1 - 14):
             drops(d, x, by0 + 12, GROUND - 10)
+
+        if night:
+            img.paste(
+                sprite(
+                    lambda dd: draw_weather_icon(
+                        dd, kind, 85, 72, night=True
+                    ),
+                    36
+                ),
+                (bx1 - 74, by0 + 12)
+            )
+
+    elif kind == "snow":
+        for fx, fy in (
+            (330, 76), (358, 104), (392, 132),
+            (600, 80), (584, 124), (606, 150), (340, 150)
+        ):
+            draw_snowflake(d, fx, fy, 8)
+
+        if night:
+            img.paste(
+                sprite(
+                    lambda dd: draw_weather_icon(
+                        dd, kind, 85, 72, night=True
+                    ),
+                    36
+                ),
+                (bx1 - 74, by0 + 12)
+            )
+
+    else:
+        img.paste(
+            sprite(
+                lambda dd: draw_weather_icon(
+                    dd, kind, 85, 72, night=night
+                ),
+                36
+            ),
+            (bx1 - 74, by0 + 12)
+        )
+
+    # Special illustration only for Bryan's birthday.
+    is_bryans_birthday = any(
+        name.strip().casefold() == "bryan"
+        for name, age in birthdays
+    )
+
+    if is_bryans_birthday:
+        draw_bryan_birthday_scene(d, kind)
+
+    elif night:
+        draw_sleeping_dachshund(d, GROUND, kind)
+
+    else:
+        draw_dachshund(
+            d,
+            DOG_X,
+            GROUND - 206,
+            kind,
+            celebrate=celebrate,
+            theme=theme,
+            scale=DOG_SCALE
+        )
+
+    # Scene ground and border
+    d.line(
+        [(bx0 + 2, GROUND + 2), (bx1 - 2, GROUND + 2)],
+        fill=BLACK,
+        width=3
+    )
+
+    for x in range(bx0 + 16, bx1 - 14, 24):
+        d.line(
+            [(x, GROUND + 15), (x + 4, GROUND + 7), (x + 8, GROUND + 15)],
+            fill=BLACK,
+            width=2
+        )
+
+    d.rounded_rectangle(
+        [bx0, by0, bx1, by1],
+        radius=14,
+        outline=BLACK,
+        width=4
+    )
+
+
+def draw_scene(img, d, weather, celebrate, theme, birthdays=(), night=False):
+    """Draw the weather scene and show Bryan's special scene on his birthday."""
+    bx0, by0, bx1, by1 = SCENE
+    kind = weather["kind"]
+
+    # Keep the weather effects visible.
+    if kind == "rain":
+        for x in (bx0 + 32, bx0 + 60, bx1 - 36, bx1 - 14):
+            drops(d, x, by0 + 12, GROUND - 10)
+
         if night:
             img.paste(
                 sprite(lambda dd: draw_weather_icon(dd, kind, 85, 72, night=True), 36),
@@ -1142,9 +1433,12 @@ def draw_scene(img, d, weather, celebrate, theme, night=False):
             )
 
     elif kind == "snow":
-        if not celebrate:
-            for fx, fy in ((330, 76), (358, 104), (392, 132), (600, 80), (584, 124), (606, 150), (340, 150)):
-                draw_snowflake(d, fx, fy, 8)
+        for fx, fy in (
+            (330, 76), (358, 104), (392, 132),
+            (600, 80), (584, 124), (606, 150), (340, 150)
+        ):
+            draw_snowflake(d, fx, fy, 8)
+
         if night:
             img.paste(
                 sprite(lambda dd: draw_weather_icon(dd, kind, 85, 72, night=True), 36),
@@ -1157,18 +1451,46 @@ def draw_scene(img, d, weather, celebrate, theme, night=False):
             (bx1 - 74, by0 + 12)
         )
 
-    if night:
+    # Check whether today is Bryan's birthday.
+    is_bryans_birthday = any(
+        name.strip().casefold() == "bryan"
+        for name, age in birthdays
+    )
+
+    # Special birthday illustration, otherwise the normal scene.
+    if is_bryans_birthday:
+        draw_bryan_birthday_scene(d, kind)
+
+    elif night:
         draw_sleeping_dachshund(d, GROUND, kind)
+
     else:
         draw_dachshund(
             d, DOG_X, GROUND - 206, kind,
             celebrate=celebrate, theme=theme, scale=DOG_SCALE
         )
-            
-    d.line([(bx0 + 2, GROUND + 2), (bx1 - 2, GROUND + 2)], fill=BLACK, width=3)
+
+    # Ground and scene border.
+    d.line(
+        [(bx0 + 2, GROUND + 2), (bx1 - 2, GROUND + 2)],
+        fill=BLACK,
+        width=3
+    )
+
     for x in range(bx0 + 16, bx1 - 14, 24):
-        d.line([(x, GROUND + 15), (x + 4, GROUND + 7), (x + 8, GROUND + 15)], fill=BLACK, width=2)
-    d.rounded_rectangle([bx0, by0, bx1, by1], radius=14, outline=BLACK, width=4)
+        d.line(
+            [(x, GROUND + 15), (x + 4, GROUND + 7), (x + 8, GROUND + 15)],
+            fill=BLACK,
+            width=2
+        )
+
+    d.rounded_rectangle(
+        [bx0, by0, bx1, by1],
+        radius=14,
+        outline=BLACK,
+        width=4
+    )
+
 
 
 def draw_word_card(d, word, y0):
@@ -1225,7 +1547,11 @@ def render(weather, word, today, birthdays=(), monthly=None, years=None, holiday
         draw_anniversary(d, years, weather)
     else:
         draw_weather_card(img, d, weather)
-    draw_scene(img, d, weather, celebrate, theme, night=night)
+    draw_scene(
+        img, d, weather, celebrate, theme,
+        birthdays=birthdays,
+        night=night
+    )
 
     # celebration banner: only takes space when there is something to celebrate
     msgs = []
